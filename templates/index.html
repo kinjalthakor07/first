@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATS Resume Analyzer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0b1220;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .left {
+            width: 40%;
+            background: #111827;
+            padding: 20px;
+        }
+
+        .right {
+            width: 60%;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #22c55e;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .card {
+            background: #1f2937;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 28px;
+            color: #22c55e;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 5px;
+            background: #334155;
+            border-radius: 6px;
+        }
+
+        .good {
+            background: #166534;
+        }
+
+        .bad {
+            background: #7f1d1d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- INPUT -->
+    <div class="left">
+        <h1>ATS Analyzer</h1>
+
+        <form method="POST">
+
+            <h3>Job Description</h3>
+            <textarea name="job"></textarea>
+
+            <h3>Resume</h3>
+            <textarea name="resume"></textarea>
+
+            <button type="submit">Analyze</button>
+
+        </form>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="right">
+
+        <div class="card">
+            <h2>ATS Score</h2>
+            <div class="score">{{ score }}%</div>
+        </div>
+
+        <div class="card">
+            <h3>Matched Skills</h3>
+            {% if matched %}
+                {% for i in matched %}
+                    <span class="tag good">{{ i }}</span>
+                {% endfor %}
+            {% else %}
+                <p>No matches found</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Missing Skills</h3>
+            {% if missing %}
+                {% for i in missing %}
+                    <span class="tag bad">{{ i }}</span>
+                {% endfor %}
+            {% else %}
+                <p>No missing skills</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
